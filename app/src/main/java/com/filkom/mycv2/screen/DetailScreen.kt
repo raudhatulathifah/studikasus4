@@ -1,45 +1,40 @@
-package com.filkom.mycv2.screen
+package com.example.mycv.screen
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import com.example.mycv.ui.theme.UserViewModel
 
 @Composable
-fun detail(onDaftar: () -> Unit) {
+fun DetailScreen(navController: NavController, viewModel: UserViewModel) {
+    val user = viewModel.currentUser.value
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(20.dp)
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = "DETAIL",
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(10.dp))
-        Text(text = "NIM: 12345678", fontSize = 14.sp, modifier = Modifier.padding(vertical = 6.dp))
-        Text(text = "Nama: Raudhatul athifah", fontSize = 14.sp, modifier = Modifier.padding(vertical = 6.dp))
-        Text(text = "Email: raudhatulathifah@filkom.ac.id", fontSize = 14.sp, modifier = Modifier.padding(vertical = 6.dp))
-        Text(text = "Alamat: Malang", fontSize = 14.sp, modifier = Modifier.padding(vertical = 6.dp))
+        Text("DETAIL USER", style = MaterialTheme.typography.headlineMedium)
+        Spacer(Modifier.height(8.dp))
 
-        Spacer(modifier = Modifier.height(20.dp))
-        Button(
-            onClick = { onDaftar() },
-            modifier = Modifier.align(Alignment.CenterHorizontally)
-        ) {
-            Text("DAFTAR")
+        if (user != null) {
+            Text("NIM: ${user.nim}")
+            Text("Nama: ${user.nama}")
+            Text("Email: ${user.email}")
+            Text("Alamat: ${user.alamat}")
+        } else {
+            Text("Tidak ada data user")
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+        Button(onClick = { navController.navigate("daftar") }) {
+            Text("Daftar")
         }
     }
-}
-
-@Preview
-@Composable
-fun DetailPreview() {
-    detail({})
 }

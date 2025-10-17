@@ -1,60 +1,26 @@
-package com.filkom.mycv2
+package com.example.mycv.ui.theme
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.filkom.mycv2.screen.Login
-import com.filkom.mycv2.screen.detail
-import com.filkom.mycv2.screen.daftar
-import com.filkom.mycv2.ui.theme.MyCV2Theme
-
-object NavDestination {
-    const val Login = "login"
-    const val Detail = "detail"
-    const val Daftar = "daftar"
-}
+import com.example.mycv.screen.*
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-            MyCV2Theme {
-                val navController = rememberNavController()
-                NavHost(navController = navController, startDestination = NavDestination.Login) {
+            val navController = rememberNavController()
+            val userViewModel: UserViewModel = viewModel()
 
-                    composable(NavDestination.Login) {
-                        Login(
-                            onLogin = { navController.navigate(NavDestination.Detail) },
-                            onDaftar = { navController.navigate(NavDestination.Daftar) }
-                        )
-                    }
-
-                    composable(NavDestination.Detail) {
-                        detail(
-                            onDaftar = { navController.navigate(NavDestination.Daftar) }
-                        )
-                    }
-
-                    composable(NavDestination.Daftar) {
-                        daftar(
-                            onSimpan = { navController.navigate(NavDestination.Detail) }
-                        )
-                    }
-                }
+            NavHost(navController = navController, startDestination = "login") {
+                composable("login") { LoginScreen(navController, userViewModel) }
+                composable("daftar") { DaftarScreen(navController, userViewModel) }
+                composable("detail") { DetailScreen(navController, userViewModel) }
             }
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun MainPreview() {
-    MyCV2Theme { }
 }
